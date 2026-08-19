@@ -1,0 +1,452 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <div id="tab-overview" class="space-y-6">
+        <!-- Metric Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="bg-gray-800 p-5 rounded-xl border border-gray-700 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs uppercase font-semibold text-gray-400">Total Scrape Jobs</p>
+                    <h3 class="text-3xl font-extrabold text-white mt-1">{{ metrics.total_jobs }}</h3>
+                </div>
+                <div class="p-3 bg-sky-950 text-sky-400 rounded-lg border border-sky-800">
+                    <i class="fa-solid fa-microchip text-2xl"></i>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-5 rounded-xl border border-gray-700 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs uppercase font-semibold text-gray-400">Extracted Records</p>
+                    <h3 class="text-3xl font-extrabold text-emerald-400 mt-1">{{ metrics.total_items }}</h3>
+                </div>
+                <div class="p-3 bg-emerald-950 text-emerald-400 rounded-lg border border-emerald-800">
+                    <i class="fa-solid fa-cubes text-2xl"></i>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-5 rounded-xl border border-gray-700 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs uppercase font-semibold text-gray-400">Active Schedules</p>
+                    <h3 class="text-3xl font-extrabold text-amber-400 mt-1">{{ metrics.active_schedules }}</h3>
+                </div>
+                <div class="p-3 bg-amber-950 text-amber-400 rounded-lg border border-amber-800">
+                    <i class="fa-solid fa-clock text-2xl"></i>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-5 rounded-xl border border-gray-700 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs uppercase font-semibold text-gray-400">Avg Execution Time</p>
+                    <h3 class="text-3xl font-extrabold text-purple-400 mt-1">{{ metrics.avg_time }}s</h3>
+                </div>
+                <div class="p-3 bg-purple-950 text-purple-400 rounded-lg border border-purple-800">
+                    <i class="fa-solid fa-stopwatch text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preset Quick Launch Cards -->
+        <div class="bg-gray-800 rounded-xl border border-gray-700 p-6">
+            <h2 class="text-lg font-bold text-white mb-2"><i class="fa-solid fa-rocket text-sky-400 mr-2"></i> Quick Preset Demo Runs</h2>
+            <p class="text-sm text-gray-400 mb-4">Click any pre-configured target to immediately test dynamic JS scraping via Playwright or Selenium.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <form action="/api/jobs/trigger" method="POST" class="bg-gray-900 p-4 rounded-lg border border-gray-700 flex flex-col justify-between">
+                    <input type="hidden" name="target_url" value="https://quotes.toscrape.com/js/">
+                    <input type="hidden" name="engine" value="playwright">
+                    <input type="hidden" name="item_selector" value=".quote">
+                    <input type="hidden" name="title_selector" value=".text">
+                    <input type="hidden" name="price_selector" value=".author">
+                    <input type="hidden" name="link_selector" value="a">
+                    <input type="hidden" name="wait_time_seconds" value="2">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-white">Quotes JS Page</span>
+                            <span class="px-2 py-0.5 text-xs bg-sky-900 text-sky-300 rounded">Playwright</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-3">Extracts dynamic JavaScript rendered quotes & author metadata.</p>
+                    </div>
+                    <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold py-2 px-3 rounded transition">
+                        <i class="fa-solid fa-play mr-1"></i> Run Playwright Scraper
+                    </button>
+                </form>
+
+                <form action="/api/jobs/trigger" method="POST" class="bg-gray-900 p-4 rounded-lg border border-gray-700 flex flex-col justify-between">
+                    <input type="hidden" name="target_url" value="https://books.toscrape.com/">
+                    <input type="hidden" name="engine" value="selenium">
+                    <input type="hidden" name="item_selector" value="article.product_pod">
+                    <input type="hidden" name="title_selector" value="h3 a">
+                    <input type="hidden" name="price_selector" value=".price_color">
+                    <input type="hidden" name="link_selector" value="h3 a">
+                    <input type="hidden" name="wait_time_seconds" value="2">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-white">Book Store Catalog</span>
+                            <span class="px-2 py-0.5 text-xs bg-amber-900 text-amber-300 rounded">Selenium</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-3">Scrapes dynamic product prices, book titles, and detail URLs.</p>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold py-2 px-3 rounded transition">
+                        <i class="fa-solid fa-play mr-1"></i> Run Selenium Scraper
+                    </button>
+                </form>
+
+                <form action="/api/jobs/trigger" method="POST" class="bg-gray-900 p-4 rounded-lg border border-gray-700 flex flex-col justify-between">
+                    <input type="hidden" name="target_url" value="https://news.ycombinator.com/">
+                    <input type="hidden" name="engine" value="playwright">
+                    <input type="hidden" name="item_selector" value=".tr.athing, tr.athing">
+                    <input type="hidden" name="title_selector" value=".titleline > a">
+                    <input type="hidden" name="price_selector" value=".sitebit">
+                    <input type="hidden" name="link_selector" value=".titleline > a">
+                    <input type="hidden" name="wait_time_seconds" value="2">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-white">Hacker News Headlines</span>
+                            <span class="px-2 py-0.5 text-xs bg-purple-900 text-purple-300 rounded">Playwright</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-3">Extracts trending headlines, source domains, and target links.</p>
+                    </div>
+                    <button type="submit" class="w-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold py-2 px-3 rounded transition">
+                        <i class="fa-solid fa-play mr-1"></i> Run News Scraper
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Recent Jobs Overview -->
+        <div class="bg-gray-800 rounded-xl border border-gray-700 p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold text-white"><i class="fa-solid fa-history text-sky-400 mr-2"></i> Recent Pipeline Executions</h2>
+                <a href="#jobs" onclick="switchTab('jobs')" class="text-xs text-sky-400 hover:underline">View All Jobs &rarr;</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-300">
+                    <thead class="bg-gray-900 text-xs uppercase text-gray-400 border-b border-gray-700">
+                        <tr>
+                            <th class="px-4 py-3">ID</th>
+                            <th class="px-4 py-3">Engine</th>
+                            <th class="px-4 py-3">Target URL</th>
+                            <th class="px-4 py-3">Status</th>
+                            <th class="px-4 py-3">Items</th>
+                            <th class="px-4 py-3">Execution Time</th>
+                            <th class="px-4 py-3">Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        {% for job in recent_jobs %}
+                        <tr class="hover:bg-gray-750">
+                            <td class="px-4 py-3 font-mono text-xs">#{{ job.id }}</td>
+                            <td class="px-4 py-3">
+                                {% if job.engine == 'playwright' %}
+                                <span class="px-2 py-0.5 text-xs bg-sky-950 text-sky-300 border border-sky-800 rounded">Playwright</span>
+                                {% else %}
+                                <span class="px-2 py-0.5 text-xs bg-amber-950 text-amber-300 border border-amber-800 rounded">Selenium</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 truncate max-w-xs" title="{{ job.target_url }}">{{ job.target_url }}</td>
+                            <td class="px-4 py-3">
+                                {% if job.status == 'completed' %}
+                                <span class="px-2 py-0.5 text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 rounded-full font-medium">Completed</span>
+                                {% elif job.status == 'running' %}
+                                <span class="px-2 py-0.5 text-xs bg-sky-950 text-sky-300 border border-sky-800 rounded-full font-medium animate-pulse">Running</span>
+                                {% elif job.status == 'failed' %}
+                                <span class="px-2 py-0.5 text-xs bg-rose-950 text-rose-300 border border-rose-800 rounded-full font-medium">Failed</span>
+                                {% else %}
+                                <span class="px-2 py-0.5 text-xs bg-gray-700 text-gray-300 rounded-full font-medium">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 font-semibold text-white">{{ job.items_count }}</td>
+                            <td class="px-4 py-3 text-xs text-gray-400">{{ job.execution_time }}s</td>
+                            <td class="px-4 py-3 text-xs text-gray-400">{{ job.created_at.strftime('%H:%M:%S') if job.created_at else '' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="px-4 py-6 text-center text-gray-500">No scraper jobs executed yet. Click one of the demo buttons above!</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 2: SCRAPER STUDIO ==================== -->
+    <div id="tab-new-job" class="hidden space-y-6">
+        <div class="bg-gray-800 rounded-xl border border-gray-700 p-6">
+            <h2 class="text-xl font-bold text-white mb-1"><i class="fa-solid fa-sliders text-sky-400 mr-2"></i> Scraper Studio</h2>
+            <p class="text-sm text-gray-400 mb-6">Configure targeted URL extraction rules, choose rendering engine, and customize CSS/XPath selectors.</p>
+
+            <form action="/api/jobs/trigger" method="POST" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">Target Web URL</label>
+                        <input type="url" name="target_url" required placeholder="https://example.com/products"
+                            class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">Rendering Engine</label>
+                        <select name="engine" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-sky-500">
+                            <option value="playwright" selected>Playwright (Fast Async Chromium)</option>
+                            <option value="selenium">Selenium (Headless Chrome Driver)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 p-5 rounded-lg border border-gray-700 space-y-4">
+                    <h3 class="text-sm font-semibold text-sky-400"><i class="fa-solid fa-code mr-1.5"></i> Custom CSS Selectors (Optional)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <label class="block font-medium text-gray-300 mb-1">Item Container CSS Selector</label>
+                            <input type="text" name="item_selector" placeholder=".product-card or article"
+                                class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white placeholder-gray-500">
+                        </div>
+                        <div>
+                            <label class="block font-medium text-gray-300 mb-1">Title / Headline Selector</label>
+                            <input type="text" name="title_selector" placeholder="h2.title or .name"
+                                class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white placeholder-gray-500">
+                        </div>
+                        <div>
+                            <label class="block font-medium text-gray-300 mb-1">Price / Meta Selector</label>
+                            <input type="text" name="price_selector" placeholder=".price or .meta"
+                                class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white placeholder-gray-500">
+                        </div>
+                        <div>
+                            <label class="block font-medium text-gray-300 mb-1">Detail Link Selector</label>
+                            <input type="text" name="link_selector" placeholder="a.link or a"
+                                class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white placeholder-gray-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs text-gray-400">Dynamic Wait Time (seconds):</label>
+                        <input type="number" name="wait_time_seconds" value="2" min="0" max="15" class="w-20 bg-gray-900 border border-gray-700 rounded px-3 py-1.5 text-center text-sm text-white">
+                    </div>
+
+                    <button type="submit" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold py-2.5 px-6 rounded-lg shadow-lg flex items-center gap-2 transition">
+                        <i class="fa-solid fa-paper-plane"></i> Launch Scraper Task
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 3: JOBS & QUEUE ==================== -->
+    <div id="tab-jobs" class="hidden space-y-6">
+        <div class="bg-gray-800 rounded-xl border border-gray-700 p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-white"><i class="fa-solid fa-list-check text-sky-400 mr-2"></i> All Scrape Jobs Log</h2>
+                <a href="/#jobs" onclick="location.reload()" class="bg-gray-700 hover:bg-gray-600 text-xs px-3 py-1.5 rounded text-gray-200 transition">
+                    <i class="fa-solid fa-rotate mr-1"></i> Refresh Queue
+                </a>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-300">
+                    <thead class="bg-gray-900 text-xs uppercase text-gray-400 border-b border-gray-700">
+                        <tr>
+                            <th class="px-4 py-3">Job ID</th>
+                            <th class="px-4 py-3">Target URL</th>
+                            <th class="px-4 py-3">Engine</th>
+                            <th class="px-4 py-3">Status</th>
+                            <th class="px-4 py-3">Items</th>
+                            <th class="px-4 py-3">Execution Time</th>
+                            <th class="px-4 py-3">Screenshot</th>
+                            <th class="px-4 py-3">Created</th>
+                            <th class="px-4 py-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        {% for job in all_jobs %}
+                        <tr class="hover:bg-gray-750">
+                            <td class="px-4 py-3 font-mono text-xs text-sky-400">#{{ job.id }}</td>
+                            <td class="px-4 py-3 truncate max-w-xs" title="{{ job.target_url }}">
+                                <a href="{{ job.target_url }}" target="_blank" class="hover:underline text-gray-200">{{ job.target_url }}</a>
+                            </td>
+                            <td class="px-4 py-3">
+                                {% if job.engine == 'playwright' %}
+                                <span class="px-2 py-0.5 text-xs bg-sky-950 text-sky-300 border border-sky-800 rounded">Playwright</span>
+                                {% else %}
+                                <span class="px-2 py-0.5 text-xs bg-amber-950 text-amber-300 border border-amber-800 rounded">Selenium</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3">
+                                {% if job.status == 'completed' %}
+                                <span class="px-2 py-0.5 text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 rounded-full font-medium">Completed</span>
+                                {% elif job.status == 'running' %}
+                                <span class="px-2 py-0.5 text-xs bg-sky-950 text-sky-300 border border-sky-800 rounded-full font-medium animate-pulse">Running</span>
+                                {% elif job.status == 'failed' %}
+                                <span class="px-2 py-0.5 text-xs bg-rose-950 text-rose-300 border border-rose-800 rounded-full font-medium">Failed</span>
+                                {% else %}
+                                <span class="px-2 py-0.5 text-xs bg-gray-700 text-gray-300 rounded-full font-medium">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 font-semibold text-white">{{ job.items_count }}</td>
+                            <td class="px-4 py-3 text-xs text-gray-400">{{ job.execution_time }}s</td>
+                            <td class="px-4 py-3">
+                                {% if job.screenshot_path %}
+                                <a href="{{ job.screenshot_path }}" target="_blank" class="text-xs text-sky-400 hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-image"></i> View
+                                </a>
+                                {% else %}
+                                <span class="text-xs text-gray-600">N/A</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 text-xs text-gray-400">{{ job.created_at.strftime('%Y-%m-%d %H:%M:%S') if job.created_at else '' }}</td>
+                            <td class="px-4 py-3">
+                                <a href="/api/export/csv?job_id={{ job.id }}" class="text-xs bg-emerald-900/70 hover:bg-emerald-800 text-emerald-200 px-2 py-1 rounded border border-emerald-700">
+                                    <i class="fa-solid fa-file-csv mr-1"></i> CSV
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="9" class="px-4 py-6 text-center text-gray-500">No jobs registered yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 4: DATA EXPLORER ==================== -->
+    <div id="tab-data" class="hidden space-y-6">
+        <div class="bg-gray-800 rounded-xl border border-gray-700 p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white"><i class="fa-solid fa-database text-sky-400 mr-2"></i> Extracted Data Explorer</h2>
+                    <p class="text-xs text-gray-400 mt-1">Browse, search, and export structured records from SQLite database.</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="/api/export/csv" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-4 py-2 rounded-lg flex items-center gap-2 shadow transition">
+                        <i class="fa-solid fa-file-csv text-sm"></i> Download All CSV
+                    </a>
+                    <a href="/api/export/json" class="bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs px-4 py-2 rounded-lg flex items-center gap-2 shadow transition">
+                        <i class="fa-solid fa-file-code text-sm"></i> Export JSON
+                    </a>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-300">
+                    <thead class="bg-gray-900 text-xs uppercase text-gray-400 border-b border-gray-700">
+                        <tr>
+                            <th class="px-4 py-3">ID</th>
+                            <th class="px-4 py-3">Job</th>
+                            <th class="px-4 py-3">Title / Headline</th>
+                            <th class="px-4 py-3">Price / Meta</th>
+                            <th class="px-4 py-3">Link URL</th>
+                            <th class="px-4 py-3">Content Snippet</th>
+                            <th class="px-4 py-3">Scraped At</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        {% for item in all_items %}
+                        <tr class="hover:bg-gray-750">
+                            <td class="px-4 py-3 font-mono text-xs text-gray-400">#{{ item.id }}</td>
+                            <td class="px-4 py-3 font-mono text-xs text-sky-400">Job #{{ item.job_id }}</td>
+                            <td class="px-4 py-3 font-semibold text-white max-w-xs truncate" title="{{ item.title }}">{{ item.title or 'N/A' }}</td>
+                            <td class="px-4 py-3 font-medium text-emerald-400">{{ item.price_or_value or 'N/A' }}</td>
+                            <td class="px-4 py-3 truncate max-w-xs text-xs text-sky-400">
+                                {% if item.url %}
+                                <a href="{{ item.url }}" target="_blank" class="hover:underline">{{ item.url }}</a>
+                                {% else %}
+                                N/A
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 text-xs text-gray-400 max-w-sm truncate" title="{{ item.content }}">{{ item.content or 'N/A' }}</td>
+                            <td class="px-4 py-3 text-xs text-gray-500 whitespace-nowrap">{{ item.created_at.strftime('%Y-%m-%d %H:%M') if item.created_at else '' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="px-4 py-8 text-center text-gray-500">No scraped items available in SQLite DB yet. Run a scraper job to ingest data!</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 5: SCHEDULES ==================== -->
+    <div id="tab-schedules" class="hidden space-y-6">
+        <div class="bg-gray-800 rounded-xl border border-gray-700 p-6">
+            <h2 class="text-xl font-bold text-white mb-2"><i class="fa-solid fa-clock text-sky-400 mr-2"></i> Periodic Scrape Schedules</h2>
+            <p class="text-xs text-gray-400 mb-6">Automate periodic re-scraping jobs to keep your database dynamically refreshed.</p>
+
+            <form action="/api/schedules/create" method="POST" class="bg-gray-900 p-5 rounded-lg border border-gray-700 space-y-4 mb-6">
+                <h3 class="text-sm font-semibold text-sky-400"><i class="fa-solid fa-plus-circle mr-1"></i> Add Periodic Re-scrape Rule</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div>
+                        <label class="block font-medium text-gray-300 mb-1">Schedule Name</label>
+                        <input type="text" name="name" required placeholder="Hourly Price Sync"
+                            class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-300 mb-1">Target Web URL</label>
+                        <input type="url" name="target_url" required placeholder="https://quotes.toscrape.com/js/"
+                            class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-300 mb-1">Interval (Minutes)</label>
+                        <input type="number" name="interval_minutes" value="60" min="1" required
+                            class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white">
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs py-2 px-4 rounded shadow transition">
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Save Schedule Rule
+                    </button>
+                </div>
+            </form>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-300">
+                    <thead class="bg-gray-900 text-xs uppercase text-gray-400 border-b border-gray-700">
+                        <tr>
+                            <th class="px-4 py-3">ID</th>
+                            <th class="px-4 py-3">Rule Name</th>
+                            <th class="px-4 py-3">Target URL</th>
+                            <th class="px-4 py-3">Engine</th>
+                            <th class="px-4 py-3">Interval</th>
+                            <th class="px-4 py-3">Last Run</th>
+                            <th class="px-4 py-3">Active</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        {% for sched in all_schedules %}
+                        <tr class="hover:bg-gray-750">
+                            <td class="px-4 py-3 font-mono text-xs text-gray-400">#{{ sched.id }}</td>
+                            <td class="px-4 py-3 font-semibold text-white">{{ sched.name }}</td>
+                            <td class="px-4 py-3 truncate max-w-xs text-xs text-sky-400">{{ sched.target_url }}</td>
+                            <td class="px-4 py-3 uppercase text-xs font-semibold">{{ sched.engine }}</td>
+                            <td class="px-4 py-3 text-xs text-amber-400 font-semibold">Every {{ sched.interval_minutes }}m</td>
+                            <td class="px-4 py-3 text-xs text-gray-400">{{ sched.last_run.strftime('%Y-%m-%d %H:%M') if sched.last_run else 'Never' }}</td>
+                            <td class="px-4 py-3">
+                                {% if sched.is_active %}
+                                <span class="px-2 py-0.5 text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 rounded">Enabled</span>
+                                {% else %}
+                                <span class="px-2 py-0.5 text-xs bg-gray-700 text-gray-400 rounded">Disabled</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="px-4 py-6 text-center text-gray-500">No active automated schedules configured.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-900 text-gray-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Automated Web Scraper Dashboard{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full flex flex-col font-sans antialiased">
+    <!-- Top Navigation Bar -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-3">
+                        <div class="p-2 bg-sky-600 rounded-lg text-white">
+                            <i class="fa-solid me-1 fa-spider text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight text-white">ScrapePulse <span class="text-xs bg-sky-900 text-sky-300 font-semibold px-2 py-0.5 rounded border border-sky-700">v1.0</span></span>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#overview" onclick="switchTab('overview')" id="nav-overview" class="tab-link bg-sky-900 text-white px-3 py-2 rounded-md text-sm font-medium transition">
+                                <i class="fa-solid fa-chart-line mr-1.5"></i> Overview
+                            </a>
+                            <a href="#new-job" onclick="switchTab('new-job')" id="nav-new-job" class="tab-link text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition">
+                                <i class="fa-solid fa-bolt mr-1.5"></i> Scraper Studio
+                            </a>
+                            <a href="#jobs" onclick="switchTab('jobs')" id="nav-jobs" class="tab-link text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition">
+                                <i class="fa-solid fa-list-check mr-1.5"></i> Jobs & Queue
+                            </a>
+                            <a href="#data" onclick="switchTab('data')" id="nav-data" class="tab-link text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition">
+                                <i class="fa-solid fa-database mr-1.5"></i> Data Explorer
+                            </a>
+                            <a href="#schedules" onclick="switchTab('schedules')" id="nav-schedules" class="tab-link text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition">
+                                <i class="fa-solid fa-clock mr-1.5"></i> Schedules
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-900/60 text-emerald-300 border border-emerald-700">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> FastAPI Engine Ready
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Body -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 py-4 text-center text-xs text-gray-400">
+        <p>Codec Technologies — Automated Web Scraping Pipeline | Built with FastAPI, Playwright, Selenium, Celery & SQLite</p>
+    </footer>
+
+    <!-- Tab Switcher Script -->
+    <script>
+        function switchTab(tabName) {
+            const tabs = ['overview', 'new-job', 'jobs', 'data', 'schedules'];
+            tabs.forEach(t => {
+                const sec = document.getElementById('tab-' + t);
+                const nav = document.getElementById('nav-' + t);
+                if (sec && nav) {
+                    if (t === tabName) {
+                        sec.classList.remove('hidden');
+                        nav.className = 'tab-link bg-sky-900 text-white px-3 py-2 rounded-md text-sm font-medium transition';
+                    } else {
+                        sec.classList.add('hidden');
+                        nav.className = 'tab-link text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition';
+                    }
+                }
+            });
+            window.location.hash = tabName;
+        }
+
+        // Initialize Hash on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && ['overview', 'new-job', 'jobs', 'data', 'schedules'].includes(hash)) {
+                switchTab(hash);
+            }
+        });
+    </script>
+</body>
+</html>

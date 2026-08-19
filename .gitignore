@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database & SQLite files
+*.db
+*.sqlite3
+web_scraper.db
+test_web_scraper.db
+
+# Screenshots & Uploaded Media
+static/screenshots/*.png
+!static/screenshots/.gitkeep
+
+# Environments & IDEs
+.venv/
+venv/
+ENV/
+env/
+.idea/
+.vscode/
+*.swp
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
